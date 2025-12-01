@@ -30,3 +30,41 @@ ChatML 은 확실한 role indicator (system,user,assistant) 로 대화를 구조
 * assistant; llm chat
 
 base model 이 다른 chat template 으로 fine tune 될 수 있다는 게 중요하다. 그러므로 instruct model 을 사용할 때 적절한 chat template 을 사용해야한다. 
+
+
+### Cot, ReAct
+
+ReAct; Reasoning + Act 로 reasoning 과 tool 사용(act) , 결과 관측(observation) 의 interation 을 통해 문제를 해결하는 형태
+Cot ; Chain of Thoughts 로 Reasoning 의 iteration 으로 문제를 해결하는 형태. 
+
+
+### Action
+
+Type of Actions ; 
+* JSON Agent;  취하는 액션이 json format 으로 명세됨. 
+* Code Agent; agent 는 code block 을 작성하고 외부에서 그 코드를 해석함. 예를 들면 python code block 작성
+* Function calling Agent ; JSON Agent 의 subcategory 로서, 각 action 에 대한 새로운 메시지를 생성하도록 fine-tune 되었음. 
+
+#### The Stop and Parse Approach
+
+1. 구조화된 형식으로 생성; 
+에이전트는 수행하려는 액션을 미리 정해진 명확한 형식(JSON 또는 코드)으로 출력한다.
+2.	추가 생성 중단
+액션을 정의하는 텍스트가 출력되면 LLM은 더 이상 토큰을 생성하지 않는다.
+이는 불필요하거나 잘못된 출력이 추가로 생성되는 것을 방지한다.
+3.	출력 파싱
+외부 파서가 해당 형식화된 액션을 읽고, 어떤 Tool을 호출해야 하는지 판단하며, 필요한 파라미터를 추출한다.
+
+
+Code Agent 가 지니는 장점
+
+*  Expressiveness: Code can naturally represent complex logic, including loops, conditionals, and nested functions, providing greater flexibility than JSON.
+* Modularity and Reusability: Generated code can include functions and modules that are reusable across different actions or tasks.
+* Enhanced Debuggability: With a well-defined programming syntax, code errors are often easier to detect and correct.
+* Direct Integration: Code Agents can integrate directly with external libraries and APIs, enabling more complex operations such as data processing or real-time decision making.
+
+
+Observations are how an Agent perceives the consequences of its actions.
+
+
+
