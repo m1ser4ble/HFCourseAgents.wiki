@@ -1,7 +1,5 @@
 
 
-# Unit1 
-
 ### Agents 
 
 유저가 제시한 목표를 달성하기 위해 AI model 을 이용해서 환경과 상호작용하는 시스템. 
@@ -65,6 +63,21 @@ Code Agent 가 지니는 장점
 
 
 Observations are how an Agent perceives the consequences of its actions.
+
+
+# Multi-Agent Systems
+
+단일 에이전트도 많은 일을 할 수 있지만, 하나의 에이전트에 너무 많은 도구와 책임을 부여하면 혼란스러워하거나 비효율적으로 작동할 수 있습니다. **다중 에이전트 시스템(Multi-Agent Systems)**은 작업을 전문화된 여러 에이전트에게 분산시켜 이러한 문제를 해결합니다.
+
+이 시스템에서는 다음과 같은 구조를 가질 수 있습니다:
+
+관리자 에이전트 (Manager Agent): 작업을 계획하고 다른 에이전트들에게 하위 작업을 위임(delegate)합니다.
+
+전문가 에이전트 (Specialist Agents): 웹 검색, 코드 실행, 이미지 생성 등 특정 작업 수행에 집중합니다.
+
+smolagents에서 다중 에이전트 시스템을 구축하는 핵심은 **에이전트 안에 에이전트를 넣는 것(nesting agents)**입니다. 즉, 한 에이전트가 다른 에이전트를 마치 '도구'처럼 호출하여 사용합니다.
+
+이렇게 orchestrator agent 를 둠으로써 task 와 도구들을 분산시킬 수 있음. 
 
 
 
